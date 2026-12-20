@@ -1,0 +1,53 @@
+---
+layout: default
+---
+{%- capture word_count %}{{ content | strip_html | number_of_words }}{% endcapture %}
+{%- assign read_time = word_count | plus: 199 | divided_by: 200 %}
+<div class="read-progress" aria-hidden="true"><span></span></div>
+<div class="post-layout">
+  <article class="post">
+    <a class="back-link" href="{{ '/' | relative_url }}">
+      {% include icon-arrow-left.html %}<span>Writing</span>
+    </a>
+    <header class="post-header">
+      <p class="post-meta">
+        {%- for c in page.categories %}<span class="tag">{{ c | escape }}</span>{% endfor %}
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %-d, %Y' }}</time>
+        <span class="meta-dot" aria-hidden="true">·</span>
+        <span>{{ read_time }} min read</span>
+      </p>
+      <h1>{{ page.title | escape }}</h1>
+      {%- if page.description %}<p class="post-deck">{{ page.description | escape }}</p>{% endif %}
+      <div class="byline">
+        <span class="avatar" aria-hidden="true">d.</span>
+        <span class="byline-copy">
+          <strong>{{ site.author | escape }}</strong>
+          {%- if site.x_username %}<a href="https://x.com/{{ site.x_username }}" target="_blank" rel="me noopener">@{{ site.x_username }}</a>{% endif %}
+        </span>
+      </div>
+    </header>
+
+    <details class="toc-inline" hidden>
+      <summary>On this page</summary>
+      <ol class="toc-list"></ol>
+    </details>
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <footer class="post-foot">
+      <a class="back-link" href="{{ '/' | relative_url }}">
+        {% include icon-arrow-left.html %}<span>All writing</span>
+      </a>
+      <a class="to-top" href="#main">Back to top ↑</a>
+    </footer>
+  </article>
+
+  <aside class="toc-side" aria-label="On this page" hidden>
+    <div class="toc-side-inner">
+      <p class="toc-title">On this page</p>
+      <ol class="toc-list"></ol>
+    </div>
+  </aside>
+</div>

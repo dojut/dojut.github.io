@@ -1,0 +1,33 @@
+title: dojut
+tagline: "Systems security & Linux-kernel vulnerability research."
+author: dojut
+description: "dojut — senior software engineer and independent vulnerability researcher focused on Linux-kernel memory safety, concurrency, root-cause analysis, and disclosure."
+url: "https://dojut.github.io"
+baseurl: ""
+github_username: dojut
+x_username: dojut90
+lang: en
+
+permalink: /writing/:title/
+
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post" }
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+
+future: true
+plugins:
+  - jekyll-feed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

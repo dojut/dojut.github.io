@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<article class="page wrap">
+  <header class="page-header">
+    <p class="page-kicker">Portfolio</p>
+    {%- if page.title %}<h1 class="page-title">{{ page.title | escape }}</h1>{% endif %}
+    {%- if page.subtitle %}<p class="page-subtitle">{{ page.subtitle | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

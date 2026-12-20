@@ -1,0 +1,55 @@
+---
+layout: default
+---
+<section class="hero wrap">
+  <div class="eyebrow"><span class="pulse" aria-hidden="true"></span>Independent vulnerability researcher</div>
+  <h1 class="hero-title">{{ site.title }}<span class="title-dot">.</span></h1>
+  <p class="hero-sub">Linux-kernel memory-safety and concurrency research. I find and analyze vulnerabilities, trace each one from the sanitizer report to the exact source line, and write up the invariant that broke.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="{{ '/about/' | relative_url }}">
+      <span>About &amp; focus</span>
+      {% include icon-arrow-right.html %}
+    </a>
+    <a class="btn" href="https://github.com/{{ site.github_username }}" target="_blank" rel="me noopener">
+      {% include icon-github.html %}<span>GitHub</span>
+    </a>
+    {%- if site.x_username %}
+    <a class="btn" href="https://x.com/{{ site.x_username }}" target="_blank" rel="me noopener">
+      {% include icon-x.html %}<span>X</span>
+    </a>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="wrap writing" aria-labelledby="writing-title">
+  <div class="section-head">
+    <h2 id="writing-title">Writing</h2>
+    <span class="section-count">{{ site.posts.size }} {% if site.posts.size == 1 %}article{% else %}articles{% endif %}</span>
+  </div>
+  {%- if site.posts.size == 0 %}
+  <p class="empty">No writeups yet.</p>
+  {%- else %}
+  <ul class="post-list">
+    {%- for post in site.posts %}
+    {%- capture word_count %}{{ post.content | strip_html | number_of_words }}{% endcapture %}
+    {%- assign read_time = word_count | plus: 199 | divided_by: 200 %}
+    {%- assign excerpt = post.description | default: post.excerpt | strip_html | normalize_whitespace | truncatewords: 34 %}
+    <li>
+      <a class="post-card" href="{{ post.url | relative_url }}">
+        <span class="post-meta">
+          {%- if post.categories.size > 0 %}<span class="tag">{{ post.categories | first | escape }}</span>{% endif %}
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d, %Y' }}</time>
+          <span class="meta-dot" aria-hidden="true">·</span>
+          <span>{{ read_time }} min read</span>
+        </span>
+        <span class="post-card-title">{{ post.title | escape }}</span>
+        {%- if excerpt %}
+        <span class="post-card-excerpt">{{ excerpt | escape }}</span>
+        {%- endif %}
+        <span class="post-card-cta">Read writeup {% include icon-arrow-right.html %}</span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  {%- endif %}
+</section>
