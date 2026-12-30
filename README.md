@@ -1,4 +1,4 @@
-# dojut.github.io
+# dojut.github.io 🌐
 
 Systems security & Linux-kernel vulnerability research — vulnerability analysis, root
 cause, and writeups. Built with Jekyll.
